@@ -152,6 +152,7 @@ svg { flex-shrink: 0; }
 /* Trail details */
 .detail-image { position: relative; height: clamp(220px, 40vh, 400px); overflow: hidden; }
 .back { position: absolute; top: 16px; inset-inline-start: max(16px, calc(50% - 540px)); display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--white); color: var(--forest); }
+.detail-body section > h2 + .stack { margin-top: 10px; }
 .detail-body header .muted { margin: 4px 0 8px; }
 .lead { max-width: 60ch; font-size: 1.1rem; }
 .route-section { display: grid; gap: 24px; }
@@ -216,9 +217,20 @@ progress::-moz-progress-bar { background: var(--green); }
 .call span { flex: 1; }
 .call bdi { font: 650 1.6rem/1 var(--display); }
 .contact strong { display: block; }
-.weather { display: flex; gap: 16px; padding: 18px; border: 1.5px dashed #8aa394; border-radius: var(--radius); }
-.weather > svg { color: var(--muted); }
-.weather p { margin: 4px 0 8px; }
+.weather-now { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 18px; border-radius: var(--radius); background: var(--mist); }
+.weather-now > svg { color: var(--green); }
+.weather-now > div > strong { display: block; font: 650 1.9rem/1.2 var(--display); color: var(--forest); }
+.weather-now dl { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.weather-now dt { color: var(--muted); font-size: 0.8rem; }
+.weather-now dd { font-weight: 600; }
+.days li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.day-main { display: flex; align-items: center; gap: 14px; }
+.day-main > svg { color: var(--green); }
+.day-main small { display: block; color: var(--muted); font-size: 0.875rem; }
+.day-main strong { line-height: 1.4; }
+.temps { margin-inline-start: auto; white-space: nowrap; }
+.days p { margin-top: 4px; }
+.hazards { display: flex; align-items: center; gap: 8px; width: fit-content; padding: 4px 12px; border: 1px solid var(--amber-line); border-radius: 10px; background: var(--amber-tint); font-size: 0.9rem; font-weight: 600; }
 .sos { max-width: 640px; }
 .sos section > * + * { margin-top: 12px; }
 .coordinates { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }

@@ -5,6 +5,7 @@ import { EmptyState } from '../components/EmptyState';
 import { Notice } from '../components/Notice';
 import { TrailArt } from '../components/TrailArt';
 import { TrailMap } from '../components/TrailMap';
+import { WeatherPanel } from '../components/WeatherPanel';
 import { findTrail } from '../data/trails';
 import { useI18n } from '../i18n';
 import { setState, useAppState } from '../lib/store';
@@ -47,6 +48,11 @@ export function TrailScreen() {
         </dl>
         <p className="lead">{pick(trail.summary)}</p>
         <Notice icon={TriangleAlert} tone="warn"><strong>{t.trail.caution}</strong><p>{pick(trail.caution)}</p></Notice>
+
+        <section>
+          <h2>{t.weather.title}</h2>
+          <WeatherPanel key={trail.id} trail={trail} />
+        </section>
 
         <section className="route-section">
           <div>

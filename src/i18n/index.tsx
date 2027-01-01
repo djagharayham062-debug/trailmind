@@ -21,6 +21,14 @@ function createI18n(language: Language) {
     pick: (text: Localized) => text[language],
     km: (value: number) => unit(value, 'kilometer'),
     metres: (value: number) => unit(value, 'meter', 'short', 0),
+    /** Isolated left-to-right, or Arabic text moves the minus sign after the number. */
+    celsius: (value: number) => `\u2066${Math.round(value) || 0}°C\u2069`,
+    speed: (kmh: number) => unit(kmh, 'kilometer-per-hour', 'short', 0),
+    millimetres: (value: number) => unit(value, 'millimeter'),
+    percent: (value: number) => new Intl.NumberFormat(locale, { style: 'percent' }).format(value / 100),
+    /** Weekday and date for a calendar date at the trail. */
+    day: (iso: string) =>
+      new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`)),
     hours: (value: number) => unit(value, 'hour', 'long'),
     /** Metres when close, kilometres when far. */
     distance: (metres: number) =>
@@ -28,7 +36,9 @@ function createI18n(language: Language) {
     ago: (seconds: number) =>
       seconds < 60
         ? new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(-seconds, 'second')
-        : new Intl.RelativeTimeFormat(locale).format(-Math.floor(seconds / 60), 'minute'),
+        : seconds < 3600
+          ? new Intl.RelativeTimeFormat(locale).format(-Math.floor(seconds / 60), 'minute')
+          : new Intl.RelativeTimeFormat(locale).format(-Math.floor(seconds / 3600), 'hour'),
     date: (iso: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(`${iso}T12:00:00`)),
   };
 }

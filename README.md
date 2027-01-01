@@ -72,7 +72,10 @@ public/            Icons
 - **Emergency numbers start as "not confirmed".** `src/data/emergency.ts` lists a
   source for each country. The hiker confirms or edits them, and editing resets
   the confirmation. The call buttons work either way.
-- **No invented weather.** The panel stays empty until a real service is connected.
+- **No invented weather.** Forecasts come from Open-Meteo for the highest point of
+  each trail. If loading fails the app says so. A saved copy is marked old after
+  3 hours and dropped after 24. Hazard labels use simple thresholds in
+  `src/lib/weather.ts`; they are prompts, not official warnings.
 - **Old positions look old.** The marker turns grey when GPS drops or goes a minute without an update.
 
 The numbers were checked on 27 December 2026 using web search results for the
@@ -85,3 +88,8 @@ Settings, the personal contact and the current hike are stored only in this
 browser (`localStorage`). There is no TrailMind server and there are no API keys.
 Map images come from OpenStreetMap, which therefore sees the map area requested.
 Its public tile server suits a prototype, not a launched app.
+
+Forecasts come from [Open-Meteo](https://open-meteo.com/), which needs no key and
+requires the credit shown in the app. Its free service is for non-commercial use,
+so a commercial launch needs a paid plan or another provider. The app sends it
+the trail's coordinates, never the hiker's position.

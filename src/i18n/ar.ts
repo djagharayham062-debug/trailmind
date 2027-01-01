@@ -12,7 +12,7 @@ export const ar: Dictionary = {
     lead: 'قارن بين المسارات، وتابع الطريق على الخريطة، واجعل أرقام الطوارئ على بُعد لمسة.',
     safety: 'قبل أن تنطلق', featured: 'مسارات مختارة', seeAll: 'عرض الكل',
     sos: 'طوارئ SOS', sosHint: 'الأرقام التي تتصل بها وموقعك',
-    checklist: 'قائمة السلامة', weather: 'الطقس', weatherHint: 'النشرة الجوية غير متصلة بعد',
+    checklist: 'قائمة السلامة', weather: 'الطقس', weatherHint: 'نشرة 3 أيام لكل مسار',
     numbers: 'أرقام الطوارئ', numbersUnset: 'اختر بلدك', numbersUnconfirmed: 'تحتاج إلى مراجعتك', numbersReady: 'أكّدتها بنفسك',
     resume: 'رحلة جارية', resumeAction: 'فتح الخريطة',
   },
@@ -49,7 +49,6 @@ export const ar: Dictionary = {
   safety: {
     title: 'مركز السلامة', sos: 'طوارئ SOS', sosLead: 'يعرض لك بمن تتصل وأين أنت. الاتصال تجريه بنفسك.', openSos: 'فتح SOS',
     checklist: 'قبل المغادرة', progress: 'مكتمل', resetList: 'مسح الكل',
-    weather: 'الطقس', weatherNone: 'لا تتوفر نشرة جوية', weatherBody: 'لم يُربط TrailMind بخدمة طقس بعد، ولذلك لن يعرض لك تخمينًا. راجع نشرة رسمية قبل كل رحلة.',
     weatherLink: 'التحذيرات الجوية الرسمية (WMO)',
     numbers: 'أرقام الطوارئ', country: 'البلد الذي تمشي فيه', choose: 'اختر بلدًا',
     unconfirmed: 'لم تُؤكَّد بعد', unconfirmedBody: 'قارن الأرقام بالمصدر الرسمي أو اسأل السكان المحليين، ثم أكّدها.',
@@ -58,6 +57,15 @@ export const ar: Dictionary = {
     invalid: 'أدخل رقم هاتف مثل 112 أو ‎+212 600 000 000.', nameRequired: 'أدخل اسمًا.',
     contact: 'جهة اتصال شخصية', contactLead: 'شخص يمكنك أن ترسل إليه موقعك برسالة نصية.', contactName: 'الاسم', contactPhone: 'الهاتف مع رمز البلد', addContact: 'إضافة جهة اتصال', removeContact: 'إزالة',
     services: { all: 'جميع حالات الطوارئ', police: 'الشرطة', medical: 'الإسعاف والإطفاء' },
+  },
+  weather: {
+    title: 'الطقس', trail: 'المسار', choose: 'اختر مسارًا', at: 'النشرة عند', loading: 'جارٍ تحميل النشرة.',
+    none: 'لا تتوفر نشرة جوية', noneBody: 'تعذّر الوصول إلى خدمة الطقس. تحقق من الاتصال أو حاول لاحقًا.',
+    old: 'مرّ على هذه النشرة أكثر من 3 ساعات، وقد يكون طقس الجبل تغيّر.', notUpdated: 'تعذّر التحديث. هذه آخر نشرة محفوظة على هاتفك.',
+    feels: 'المحسوسة', wind: 'الرياح', gusts: 'الهبّات', rain: 'مطر أو ثلج', high: 'العظمى', low: 'الصغرى', loaded: 'حُمّلت', credit: 'بيانات الطقس من Open-Meteo.com',
+    official: 'هذه نشرة آلية وليست تحذيرًا رسميًا. قبل أن تنطلق راجع:', comma: '، ',
+    conditions: { clear: 'صحو غالبًا', cloudy: 'غائم', fog: 'ضباب', rain: 'مطر', snow: 'ثلج', storm: 'عاصفة رعدية', unknown: 'الحالة غير معروفة' },
+    hazards: { storm: 'خطر الصواعق', wind: 'هبّات قوية', freezing: 'درجات حرارة متجمدة', rain: 'مطر أو ثلج غزير', heat: 'حر شديد' },
   },
   sos: {
     title: 'طوارئ SOS', notice: 'لم يتصل TrailMind بأي جهة.', noticeBody: 'لا يستطيع التطبيق تنبيه فرق الإنقاذ نيابة عنك. اتصل بها بنفسك.',

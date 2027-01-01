@@ -10,7 +10,7 @@ export const en = {
     lead: 'Compare hikes, follow the route on a map and keep emergency numbers one tap away.',
     safety: 'Before you go', featured: 'Featured trails', seeAll: 'See all',
     sos: 'Emergency SOS', sosHint: 'Numbers to call and your location',
-    checklist: 'Safety checklist', weather: 'Weather', weatherHint: 'Forecasts aren’t connected yet',
+    checklist: 'Safety checklist', weather: 'Weather', weatherHint: '3-day forecast for each trail',
     numbers: 'Emergency numbers', numbersUnset: 'Choose your country', numbersUnconfirmed: 'Needs your check', numbersReady: 'Confirmed by you',
     resume: 'Hike in progress', resumeAction: 'Open map',
   },
@@ -47,7 +47,6 @@ export const en = {
   safety: {
     title: 'Safety Center', sos: 'Emergency SOS', sosLead: 'Shows who to call and where you are. You make the call.', openSos: 'Open SOS',
     checklist: 'Before you leave', progress: 'done', resetList: 'Clear all',
-    weather: 'Weather', weatherNone: 'No forecast available', weatherBody: 'TrailMind isn’t connected to a weather service yet, so it won’t show you a guess. Check an official forecast before every hike.',
     weatherLink: 'Official weather warnings (WMO)',
     numbers: 'Emergency numbers', country: 'Country you’re hiking in', choose: 'Choose a country',
     unconfirmed: 'Not confirmed yet', unconfirmedBody: 'Compare these with the official source or ask locally, then confirm.',
@@ -56,6 +55,15 @@ export const en = {
     invalid: 'Enter a phone number, such as 112 or +212 600 000 000.', nameRequired: 'Enter a name.',
     contact: 'Personal contact', contactLead: 'Someone you can text your location to.', contactName: 'Name', contactPhone: 'Phone, with country code', addContact: 'Add contact', removeContact: 'Remove',
     services: { all: 'All emergencies', police: 'Police', medical: 'Ambulance and fire' },
+  },
+  weather: {
+    title: 'Weather', trail: 'Trail', choose: 'Choose a trail', at: 'Forecast for', loading: 'Loading the forecast.',
+    none: 'No forecast available', noneBody: 'Couldn’t reach the weather service. Check your connection, or try again later.',
+    old: 'This forecast is more than 3 hours old. Mountain weather may have changed.', notUpdated: 'Couldn’t update. This is the last forecast saved on your phone.',
+    feels: 'Feels like', wind: 'Wind', gusts: 'Gusts', rain: 'Rain or snow', high: 'High', low: 'Low', loaded: 'Loaded', credit: 'Weather data by Open-Meteo.com',
+    official: 'This is an automatic forecast, not an official warning. Before you go, check:', comma: ', ',
+    conditions: { clear: 'Mostly clear', cloudy: 'Cloudy', fog: 'Fog', rain: 'Rain', snow: 'Snow', storm: 'Thunderstorm', unknown: 'Conditions unknown' },
+    hazards: { storm: 'Lightning risk', wind: 'Strong gusts', freezing: 'Freezing temperatures', rain: 'Heavy rain or snow', heat: 'High heat' },
   },
   sos: {
     title: 'Emergency SOS', notice: 'TrailMind has not contacted anyone.', noticeBody: 'It can’t alert rescue services for you. Call them yourself.',

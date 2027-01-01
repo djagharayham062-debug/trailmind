@@ -1,7 +1,8 @@
-import { CloudOff, Siren } from 'lucide-react';
+import { Siren } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { EmergencyNumbers } from '../components/EmergencyNumbers';
 import { PersonalContact } from '../components/PersonalContact';
+import { TrailWeather } from '../components/TrailWeather';
 import { checklist } from '../data/checklist';
 import { useI18n } from '../i18n';
 import { setState, useAppState } from '../lib/store';
@@ -49,15 +50,8 @@ export function SafetyScreen() {
             <PersonalContact />
           </section>
           <section id="weather">
-            <h2>{t.safety.weather}</h2>
-            <div className="weather">
-              <CloudOff aria-hidden size={32} />
-              <div>
-                <strong>{t.safety.weatherNone}</strong>
-                <p>{t.safety.weatherBody}</p>
-                <a href="https://severeweather.wmo.int/" target="_blank" rel="noreferrer">{t.safety.weatherLink}</a>
-              </div>
-            </div>
+            <h2>{t.weather.title}</h2>
+            <TrailWeather />
           </section>
         </div>
       </div>
