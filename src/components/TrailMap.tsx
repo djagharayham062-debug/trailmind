@@ -16,12 +16,18 @@ interface TrailMapProps {
   onTilesFailed?: (failed: boolean) => void;
 }
 
+/** Shows the whole route, with room above it for the place labels. */
+const fitRoute = (map: L.Map, trail: Trail, animate: boolean) =>
+  map.fitBounds(L.latLngBounds(trail.route), { paddingTopLeft: [44, 56], paddingBottomRight: [44, 28], animate });
+
 /** Leaflet map with OpenStreetMap tiles. The route draws even without tiles. */
 export function TrailMap({ trail, interactive = true, fix, fixIsOld = false, focus, onTilesFailed }: TrailMapProps) {
   const { t, pick } = useI18n();
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const me = useRef<{ dot: L.CircleMarker; halo: L.Circle } | null>(null);
+  /** True until the hiker moves the map; until then it refits when its size changes. */
+  const followRoute = useRef(true);
   const reportTiles = useRef(onTilesFailed);
   const latestFix = useRef(fix);
 
@@ -62,12 +68,21 @@ export function TrailMap({ trail, interactive = true, fix, fixIsOld = false, foc
       if (interactive) marker.bindTooltip(pick(point.name), { permanent: isEnd, direction: 'top', offset: [0, -8] });
     });
 
-    instance.fitBounds(L.latLngBounds(trail.route), { padding: [44, 44], animate: false });
-    const resize = new ResizeObserver(() => instance.invalidateSize());
-    resize.observe(container.current!);
+    followRoute.current = true;
+    fitRoute(instance, trail, false);
+    const element = container.current!;
+    const release = () => { followRoute.current = false; };
+    const gestures = ['pointerdown', 'wheel', 'keydown'] as const;
+    gestures.forEach((type) => element.addEventListener(type, release, { passive: true }));
+    const resize = new ResizeObserver(() => {
+      instance.invalidateSize({ animate: false });
+      if (followRoute.current) fitRoute(instance, trail, false);
+    });
+    resize.observe(element);
 
     return () => {
       resize.disconnect();
+      gestures.forEach((type) => element.removeEventListener(type, release));
       instance.remove();
       map.current = null;
       me.current = null;
@@ -96,7 +111,8 @@ export function TrailMap({ trail, interactive = true, fix, fixIsOld = false, foc
 
   useEffect(() => {
     if (!map.current || !focus) return;
-    if (focus.target === 'route') map.current.fitBounds(L.latLngBounds(trail.route), { padding: [44, 44] });
+    followRoute.current = focus.target === 'route';
+    if (focus.target === 'route') fitRoute(map.current, trail, true);
     else if (latestFix.current) map.current.setView(latestFix.current.position, 16);
   }, [focus, trail]);
 
