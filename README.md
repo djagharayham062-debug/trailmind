@@ -72,13 +72,17 @@ public/            Icons
 - **Emergency numbers start as "not confirmed".** `src/data/emergency.ts` lists a
   source for each country. The hiker confirms or edits them, and editing resets
   the confirmation. The call buttons work either way.
+- **Numbers are checked against GPS.** If the position is in a different country
+  from the chosen one, SOS and the map say so and offer to switch. The check uses
+  simplified outlines stored in the app (`src/data/borders.json`), works offline
+  and can be wrong near a border, so it never switches by itself.
 - **No invented weather.** Forecasts come from Open-Meteo for the highest point of
   each trail. If loading fails the app says so. A saved copy is marked old after
   3 hours and dropped after 24. Hazard labels use simple thresholds in
   `src/lib/weather.ts`; they are prompts, not official warnings.
 - **Old positions look old.** The marker turns grey when GPS drops or goes a minute without an update.
 
-The numbers were checked on 27 December 2026 using web search results for the
+The numbers were checked between 27 December 2026 and 1 January 2027 using web search results for the
 listed sources, not by contacting local authorities. Have someone verify them in
 each country before a public release.
 

@@ -1,6 +1,5 @@
 import { BadgeCheck, Pencil, TriangleAlert } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { NUMBERS_CHECKED_ON } from '../data/emergency';
 import { useEmergency } from '../hooks/useEmergency';
 import { useI18n } from '../i18n';
 import { isValidPhone } from '../lib/phone';
@@ -86,7 +85,7 @@ function CountryNumbers() {
       )}
       <p className="muted small-text">
         {edited && <>{t.safety.customised} </>}
-        {t.safety.source}: <a href={info.source.url} target="_blank" rel="noreferrer"><bdi>{info.source.label}</bdi></a>, {t.safety.sourceChecked} {date(NUMBERS_CHECKED_ON)}
+        {t.safety.source}: <a href={info.source.url} target="_blank" rel="noreferrer"><bdi>{info.source.label}</bdi></a>, {t.safety.sourceChecked} {date(info.source.checkedOn)}
       </p>
       <div className="row">
         <button type="button" className="button quiet" onClick={() => { setShowErrors(false); setDraft(services.map((s) => s.number)); }}>

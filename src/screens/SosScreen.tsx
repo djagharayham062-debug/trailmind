@@ -1,5 +1,6 @@
 import { Copy, LocateFixed, LocateOff, MapPinned, MessageSquareText, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
+import { CountryCheck } from '../components/CountryCheck';
 import { CountrySelect } from '../components/CountrySelect';
 import { Notice } from '../components/Notice';
 import { ServiceCalls } from '../components/ServiceCalls';
@@ -45,6 +46,8 @@ export function SosScreen() {
     <div className="page sos">
       <h1>{t.sos.title}</h1>
       <Notice icon={TriangleAlert} tone="danger"><strong>{t.sos.notice}</strong><p>{t.sos.noticeBody}</p></Notice>
+
+      <CountryCheck position={fix?.position ?? null} hasCountryList />
 
       <section>
         <h2>{emergency ? `${t.sos.numbersFor} ${pick(emergency.info.name)}` : t.sos.noCountry}</h2>

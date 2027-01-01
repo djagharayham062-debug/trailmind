@@ -43,7 +43,6 @@ export const ar: Dictionary = {
     accuracy: 'الدقة', updated: 'آخر تحديث', toRoute: 'إلى المسار التجريبي', elapsed: 'الوقت المنقضي',
     end: 'إنهاء الرحلة', endConfirm: 'هل تريد إنهاء هذه الرحلة؟', endYes: 'إنهاء الرحلة', endNo: 'متابعة الرحلة',
     you: 'أنت هنا', approximate: 'مسار تقريبي لا يصلح للملاحة.', preview: 'لم تبدأ بعد',
-    numbersMissing: 'لم تحدد بلد أرقام الطوارئ.', numbersMismatch: 'أرقام الطوارئ المحفوظة تخص بلدًا آخر:', useCountry: 'استخدام أرقام',
     sos: 'SOS',
   },
   safety: {
@@ -56,7 +55,7 @@ export const ar: Dictionary = {
     customised: 'لقد عدّلت هذه الأرقام.', editTitle: 'تعديل الأرقام', restore: 'استعادة الأرقام الأصلية',
     invalid: 'أدخل رقم هاتف مثل 112 أو ‎+212 600 000 000.', nameRequired: 'أدخل اسمًا.',
     contact: 'جهة اتصال شخصية', contactLead: 'شخص يمكنك أن ترسل إليه موقعك برسالة نصية.', contactName: 'الاسم', contactPhone: 'الهاتف مع رمز البلد', addContact: 'إضافة جهة اتصال', removeContact: 'إزالة',
-    services: { all: 'جميع حالات الطوارئ', police: 'الشرطة', medical: 'الإسعاف والإطفاء' },
+    services: { all: 'جميع حالات الطوارئ', police: 'الشرطة', medical: 'الإسعاف والإطفاء', gendarmerie: 'الدرك (خارج المدن)' },
   },
   weather: {
     title: 'الطقس', trail: 'المسار', choose: 'اختر مسارًا', at: 'النشرة عند', loading: 'جارٍ تحميل النشرة.',
@@ -66,6 +65,10 @@ export const ar: Dictionary = {
     official: 'هذه نشرة آلية وليست تحذيرًا رسميًا. قبل أن تنطلق راجع:', comma: '، ',
     conditions: { clear: 'صحو غالبًا', cloudy: 'غائم', fog: 'ضباب', rain: 'مطر', snow: 'ثلج', storm: 'عاصفة رعدية', unknown: 'الحالة غير معروفة' },
     hazards: { storm: 'خطر الصواعق', wind: 'هبّات قوية', freezing: 'درجات حرارة متجمدة', rain: 'مطر أو ثلج غزير', heat: 'حر شديد' },
+  },
+  country: {
+    gps: 'يشير GPS إلى أنك في', saved: 'أرقام الطوارئ المحفوظة تخص', none: 'لم تحدد بلد أرقام الطوارئ.', use: 'استخدام أرقام',
+    unknown: 'ليست لدينا أرقام طوارئ للمكان الذي أنت فيه.', find: 'ابحث عن الأرقام المحلية قبل أن تنطلق.',
   },
   sos: {
     title: 'طوارئ SOS', notice: 'لم يتصل TrailMind بأي جهة.', noticeBody: 'لا يستطيع التطبيق تنبيه فرق الإنقاذ نيابة عنك. اتصل بها بنفسك.',

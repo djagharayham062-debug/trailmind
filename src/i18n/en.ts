@@ -41,7 +41,6 @@ export const en = {
     accuracy: 'Accuracy', updated: 'Updated', toRoute: 'To sample route', elapsed: 'Elapsed',
     end: 'End hike', endConfirm: 'End this hike?', endYes: 'End hike', endNo: 'Keep hiking',
     you: 'You are here', approximate: 'Approximate route. Not for navigation.', preview: 'Not started',
-    numbersMissing: 'No emergency country is set.', numbersMismatch: 'Your emergency numbers are for a different country:', useCountry: 'Use numbers for',
     sos: 'SOS',
   },
   safety: {
@@ -54,7 +53,7 @@ export const en = {
     customised: 'You edited these numbers.', editTitle: 'Edit numbers', restore: 'Restore originals',
     invalid: 'Enter a phone number, such as 112 or +212 600 000 000.', nameRequired: 'Enter a name.',
     contact: 'Personal contact', contactLead: 'Someone you can text your location to.', contactName: 'Name', contactPhone: 'Phone, with country code', addContact: 'Add contact', removeContact: 'Remove',
-    services: { all: 'All emergencies', police: 'Police', medical: 'Ambulance and fire' },
+    services: { all: 'All emergencies', police: 'Police', medical: 'Ambulance and fire', gendarmerie: 'Gendarmerie (outside cities)' },
   },
   weather: {
     title: 'Weather', trail: 'Trail', choose: 'Choose a trail', at: 'Forecast for', loading: 'Loading the forecast.',
@@ -64,6 +63,10 @@ export const en = {
     official: 'This is an automatic forecast, not an official warning. Before you go, check:', comma: ', ',
     conditions: { clear: 'Mostly clear', cloudy: 'Cloudy', fog: 'Fog', rain: 'Rain', snow: 'Snow', storm: 'Thunderstorm', unknown: 'Conditions unknown' },
     hazards: { storm: 'Lightning risk', wind: 'Strong gusts', freezing: 'Freezing temperatures', rain: 'Heavy rain or snow', heat: 'High heat' },
+  },
+  country: {
+    gps: 'GPS suggests you’re in', saved: 'Your emergency numbers are set for', none: 'No emergency country is set.', use: 'Use numbers for',
+    unknown: 'We don’t have emergency numbers for where you are.', find: 'Find the local numbers before you go.',
   },
   sos: {
     title: 'Emergency SOS', notice: 'TrailMind has not contacted anyone.', noticeBody: 'It can’t alert rescue services for you. Call them yourself.',

@@ -1,11 +1,11 @@
-import { LocateFixed, LocateOff, MapPinned, Route as RouteIcon, Siren, TriangleAlert, WifiOff } from 'lucide-react';
+import { LocateFixed, LocateOff, MapPinned, Route as RouteIcon, Siren, WifiOff } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { CountryCheck } from '../components/CountryCheck';
 import { EmptyState } from '../components/EmptyState';
 import { Notice } from '../components/Notice';
 import { TrailCard } from '../components/TrailCard';
 import { TrailMap } from '../components/TrailMap';
-import { emergencyByCountry } from '../data/emergency';
 import { findTrail, trails, type Trail } from '../data/trails';
 import { useGeolocation } from '../hooks/useGeolocation';
 import { useNow } from '../hooks/useNow';
@@ -44,7 +44,7 @@ function clock(ms: number) {
 
 function TrailNavigator({ trail }: { trail: Trail }) {
   const { t, pick, distance, ago } = useI18n();
-  const { hike, country } = useAppState();
+  const { hike } = useAppState();
   const online = useOnline();
   const now = useNow();
   const gps = useGeolocation();
@@ -102,14 +102,7 @@ function TrailNavigator({ trail }: { trail: Trail }) {
           <Notice icon={gpsFailed ? LocateOff : MapPinned} tone={gpsFailed ? 'warn' : 'info'}>{t.map[status]}</Notice>
         )}
 
-        {active && country !== trail.country && (
-          <Notice icon={TriangleAlert} tone="warn">
-            <p>{country ? `${t.map.numbersMismatch} ${pick(emergencyByCountry[country].name)}.` : t.map.numbersMissing}</p>
-            <button type="button" className="button small" onClick={() => setState({ country: trail.country })}>
-              {t.map.useCountry} {pick(emergencyByCountry[trail.country].name)}
-            </button>
-          </Notice>
-        )}
+        {active && <CountryCheck position={fix?.position ?? null} trailCountry={trail.country} />}
 
         {ending ? (
           <div className="row" role="group" aria-label={t.map.endConfirm}>
