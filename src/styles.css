@@ -1,5 +1,7 @@
 /* Palette: forest, leaf and white. Red is reserved for emergencies. */
 :root {
+  /* One light theme: asks browsers not to recolour it in their night mode. */
+  color-scheme: only light;
   --forest: #0f3326;
   --forest-2: #1a4a37;
   --green: #14653c;
